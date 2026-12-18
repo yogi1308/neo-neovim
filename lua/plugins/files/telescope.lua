@@ -17,18 +17,14 @@ return {
 		end, { desc = "Telescope find all files (hidden)" })
 
 		vim.keymap.set("n", "<leader>fw", builtin.grep_string, { desc = "Telescope grep word under cursor" })
-		vim.keymap.set("n", "<leader>fr", builtin.resume, { desc = "Telescope resume last picker" })
 		vim.keymap.set("n", "<leader>fd", builtin.diagnostics, { desc = "Telescope diagnostics" })
 		vim.keymap.set("n", "<leader>fR", builtin.lsp_references, { desc = "Telescope LSP references" })
 		vim.keymap.set("n", "<leader>fq", builtin.quickfix, { desc = "Telescope quickfix list" })
 		vim.keymap.set("n", "<leader>f:", builtin.command_history, { desc = "Telescope command history" })
 		vim.keymap.set("n", "<leader>fc", builtin.colorscheme, { desc = "Telescope colorschemes" })
 		vim.keymap.set("n", "<leader>fm", builtin.man_pages, { desc = "Telescope man pages" })
-		vim.keymap.set("n", "<leader>gg", builtin.git_status, { desc = "Telescope git status" })
-		vim.keymap.set("n", "<leader>gc", builtin.git_commits, { desc = "Telescope git commits" })
-		vim.keymap.set("n", "<leader>gb", builtin.git_branches, { desc = "Telescope git branches" })
-		vim.keymap.set("n", "<leader>gB", builtin.git_bcommits, { desc = "Telescope git buffer commits" })
-		vim.keymap.set("n", "<leader>fp", builtin.builtin, { desc = "Telescope git buffer commits" })
+
+		vim.keymap.set("n", "<leader>fp", builtin.builtin, { desc = "Telescope pick a picker" })
 
 		-- 2. Live Grep (including hidden)
 		-- We use 'additional_args' to pass the flag to the underlying 'ripgrep' command
