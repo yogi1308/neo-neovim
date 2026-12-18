@@ -23,3 +23,12 @@ vim.o.wrap = false
 -- Enable 24-bit color
 vim.opt.termguicolors = true
 
+-- Highlight briefly on yank
+vim.api.nvim_create_autocmd("TextYankPost", {
+	callback = function()
+		vim.hl.hl_op({ higroup = "Visual", timeout = 150 })
+	end,
+})
+
+-- adds borders which is picked up by blink.cmp. without this blink.cmp loses its borders
+vim.o.winborder = "rounded"
