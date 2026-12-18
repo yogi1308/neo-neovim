@@ -22,6 +22,8 @@ require("lazy").setup({
     { import = "plugins" },
     { import = "plugins.ui" },
     { import = "plugins.files" },
+    { import = "plugins.qol" },
+    { import = "plugins.git" },
   },
   -- Configure any other settings here. See the documentation for more details.
   -- colorscheme that will be used when installing plugins.
