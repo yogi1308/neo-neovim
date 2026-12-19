@@ -68,3 +68,8 @@ vim.keymap.set("n", "<leader>tt", function()
 	vim.cmd("terminal")
 	vim.cmd("startinsert")
 end, { desc = "Open terminal" })
+
+
+-- REQUIRED BY TINY-CMDLINE.NVIM
+-- Enable native UI2
+require("vim._core.ui2").enable({})

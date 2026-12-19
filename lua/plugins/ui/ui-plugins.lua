@@ -15,4 +15,17 @@ return {
 		"karb94/neoscroll.nvim",
 		opts = {},
 	},
+	{
+		"rachartier/tiny-cmdline.nvim",
+		config = function()
+			vim.o.cmdheight = 0
+			require("tiny-cmdline").setup({
+				native_types = {},
+				menu_col_offset = 1,
+				title = {
+					enabled = true,
+				},
+			})
+		end,
+	},
 }
