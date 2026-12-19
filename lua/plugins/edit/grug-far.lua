@@ -10,7 +10,6 @@ return {
 			vim.keymap.set("n", "<leader>sr", function()
 				grug.open()
 			end, { desc = "Search and replace" })
-
 			vim.keymap.set("x", "<leader>sw", function()
 				require("grug-far").with_visual_selection()
 			end, { desc = "Search selected text" })

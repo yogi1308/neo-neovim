@@ -12,12 +12,17 @@ map("n", "<leader>daa", 'gg"+dG', { desc = "delete all the content from the file
 -- Yank to system clipboard (supports motions e.g. <leader>yG, <leader>y$)
 map({ "n", "v" }, "<leader>y", '"+y', { desc = "Yank to system clipboard" })
 
--- Delete without overwriting clipboard
+-- Delete without overwriting register
 map({ "n", "x" }, "<leader>D", '"_d', { desc = "Delete without overwriting clipboard" })
+
+-- Delete to system clipboard
+map({ "n", "x" }, "<leader>d", '"+d', { desc = "Delete to system clipboard", })
 
 -- Paste from system clipboard
 map("n", "<leader>p", '"+p', { desc = "Paste from system clipboard" })
-map("x", "<leader>p", '"_d"+P', { desc = "Replace selection with system clipboard" })
+
+-- Paste over by delting to the black hole register
+map("x", "<leader>P", '"_dp', { desc = "Replace selection witout overwriting the register" })
 
 -- shows the error/warning in a floating window
 map("n", "<leader>e", vim.diagnostic.open_float, { desc = "Show diagnostic details" })
@@ -36,3 +41,21 @@ map("n", "<leader>ss", function()
 		vim.cmd(string.format("%%s/\\<%s\\>/%s/gc", word, replace))
 	end
 end)
+
+-- dont lose focus of selected text block while shifting tabs
+map("v", ">", ">gv")
+map("v", "<", "<gv")
+
+-- Keep cursor centered while scrolling
+map("n", "<C-d>", "<C-d>zz")
+map("n", "<C-u>", "<C-u>zz")
+
+-- Keep search results centered
+map("n", "n", "nzzzv")
+map("n", "N", "Nzzzv")
+
+-- Jump between windows
+map("n", "<C-A-h>", "<C-w>h")
+map("n", "<C-A-j>", "<C-w>j")
+map("n", "<C-A-k>", "<C-w>k")
+map("n", "<C-A-l>", "<C-w>l")
