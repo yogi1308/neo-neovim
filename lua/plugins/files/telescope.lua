@@ -24,7 +24,6 @@ return {
 			vim.keymap.set("n", "<leader>fw", builtin.grep_string, { desc = "Telescope grep word under cursor" })
 			vim.keymap.set("n", "<leader>fd", builtin.diagnostics, { desc = "Telescope diagnostics" })
 			vim.keymap.set("n", "<leader>f:", builtin.command_history, { desc = "Telescope command history" })
-			vim.keymap.set("n", "<leader>ft", builtin.colorscheme, { desc = "Telescope themes" })
 			vim.keymap.set("n", "<leader>fm", builtin.man_pages, { desc = "Telescope man pages" })
 
 			vim.keymap.set("n", "<leader>fp", builtin.builtin, { desc = "Telescope pick a picker" })
@@ -34,6 +33,10 @@ return {
 			vim.keymap.set("n", "<leader>fG", function()
 				builtin.live_grep({ additional_args = { "--hidden", "--no-ignore" } })
 			end, { desc = "Telescope live grep (including hidden)" })
+
+			vim.keymap.set("n", "<leader>ft", function()
+				builtin.colorscheme({ enable_preview = true })
+			end, { desc = "Telescope themes" })
 		end,
 	},
 	{
