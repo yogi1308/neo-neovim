@@ -25,7 +25,7 @@ return {
     vim.keymap.set("n", "<A-l>", ":BufferLineMoveNext<CR>", { desc = "Move buffer(tabs) right" })
     vim.keymap.set("n", "<A-h>", ":BufferLineMovePrev<CR>", { desc = "Move buffer(tabs) left" })
     vim.keymap.set("n", "<leader>x", "<cmd>bdelete<CR>", { desc = "Close current buffer" })
-    vim.keymap.set("n", "<leader>X", ":BufferLineCloseOthers", { desc = "Move buffer(tabs) left" })
+    vim.keymap.set("n", "<leader>X", ":BufferLineCloseOthers<CR>", { desc = "Move buffer(tabs) left" })
     vim.keymap.set("n", "<leader>1", ":BufferLineGoToBuffer 1<CR>", { desc = "Buffer 1" })
     vim.keymap.set("n", "<leader>2", ":BufferLineGoToBuffer 2<CR>", { desc = "Buffer 2" })
     vim.keymap.set("n", "<leader>3", ":BufferLineGoToBuffer 3<CR>", { desc = "Buffer 3" })
