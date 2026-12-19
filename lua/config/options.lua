@@ -61,15 +61,6 @@ vim.opt.ignorecase = true
 -- Make searches case-sensitive when uppercase letters are used
 vim.opt.smartcase = true
 
--- Open terminal in bottom split (40% height)
-vim.keymap.set("n", "<leader>tt", function()
-	vim.cmd("botright split")
-	vim.cmd("resize " .. math.floor(vim.o.lines * 0.4))
-	vim.cmd("terminal")
-	vim.cmd("startinsert")
-end, { desc = "Open terminal" })
-
-
 -- REQUIRED BY TINY-CMDLINE.NVIM
 -- Enable native UI2
 require("vim._core.ui2").enable({})

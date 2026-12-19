@@ -20,9 +20,6 @@ vim.keymap.set("x", "<leader>p", '"_d"+P', { desc = "Replace selection with syst
 -- shows the error/warning in a floating window
 vim.keymap.set("n", "<leader>e", vim.diagnostic.open_float, { desc = "Show diagnostic details" })
 
--- escape terminal mode with esc
-vim.keymap.set("t", "<Esc>", "<C-\\><C-n>", { desc = "Exit terminal mode" })
-
 -- Move current line/s up/down
 vim.keymap.set("n", "<A-k>", "<cmd>move .-2<CR>==", { desc = "Move line up" })
 vim.keymap.set("n", "<A-j>", "<cmd>move .+1<CR>==", { desc = "Move line down" })
