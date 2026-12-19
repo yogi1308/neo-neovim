@@ -3,10 +3,7 @@ return {
 	dependencies = { "nvim-neotest/nvim-nio", "rcarriga/nvim-dap-ui" },
 
 	init = function() -- install debug adapters via Mason
-		for _, name in ipairs({ "codelldb", "debugpy" }) do
-			local pkg = require("mason-registry").get_package(name)
-			if not pkg:is_installed() and not pkg:is_installing() then pkg:install() end
-		end
+		require("config.mason")({ "codelldb", "debugpy" })
 	end,
 
 	config = function() -- configure UI, adapters and keymaps
@@ -24,7 +21,9 @@ return {
 				name = "Launch",
 				type = "codelldb",
 				request = "launch",
-				program = function() return vim.fn.input("Executable: ", vim.fn.getcwd() .. "/", "file") end,
+				program = function()
+					return vim.fn.input("Executable: ", vim.fn.getcwd() .. "/", "file")
+				end,
 				cwd = "${workspaceFolder}",
 			},
 		}
@@ -36,13 +35,19 @@ return {
 		}
 
 		for _, event in ipairs({ "launch", "attach" }) do
-			dap.listeners.before[event].dapui_config = function() dapui.open() end
+			dap.listeners.before[event].dapui_config = function()
+				dapui.open()
+			end
 		end
 		for _, event in ipairs({ "event_terminated", "event_exited" }) do
-			dap.listeners.before[event].dapui_config = function() dapui.close() end
+			dap.listeners.before[event].dapui_config = function()
+				dapui.close()
+			end
 		end
 
-		local map = function(lhs, rhs, desc) vim.keymap.set("n", "<leader>" .. lhs, rhs, { desc = "DAP " .. desc }) end
+		local map = function(lhs, rhs, desc)
+			vim.keymap.set("n", "<leader>" .. lhs, rhs, { desc = "DAP " .. desc })
+		end
 		map("dt", dap.toggle_breakpoint, "toggle breakpoint")
 		map("dc", dap.continue, "continue")
 		map("do", dap.step_over, "step over")

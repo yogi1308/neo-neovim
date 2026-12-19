@@ -2,10 +2,7 @@ return {
 	"mfussenegger/nvim-lint",
 
 	init = function() -- install linters via Mason
-		for _, name in ipairs({ "shellcheck", "markdownlint-cli2" }) do
-			local pkg = require("mason-registry").get_package(name)
-			if not pkg:is_installed() and not pkg:is_installing() then pkg:install() end
-		end
+		require("config.mason")({ "shellcheck", "markdownlint-cli2" })
 	end,
 
 	config = function() -- configure linters on open/save

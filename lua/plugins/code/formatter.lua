@@ -3,13 +3,7 @@ return {
 	event = { "BufWritePre" },
 
 	init = function() -- makes sure the formatters by installed
-		local registry = require("mason-registry")
-		for _, name in ipairs({ "prettier", "ruff", "shfmt", "stylua", "taplo", "clang-format" }) do
-			local pkg = registry.get_package(name)
-			if not pkg:is_installed() and not pkg:is_installing() then
-				pkg:install()
-			end
-		end
+		require("config.mason")({ "prettier", "ruff", "shfmt", "stylua", "taplo", "clang-format" })
 	end,
 
 	---@module "conform"
