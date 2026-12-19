@@ -2,14 +2,18 @@ return {
 	"mfussenegger/nvim-dap",
 	dependencies = { "nvim-neotest/nvim-nio", "rcarriga/nvim-dap-ui" },
 
-	init = function() -- install debug adapters via Mason
+	init = function() -- install adapters via Mason
 		require("helpers").install_mason({ "codelldb", "debugpy" })
 	end,
 
-	config = function() -- configure UI, adapters and keymaps
+	config = function()
 		local dap, dapui = require("dap"), require("dapui")
 		local bin = vim.fn.stdpath("data") .. "/mason/bin/"
 		dapui.setup()
+		dap.listeners.before.launch.dapui_config = dapui.open
+		dap.listeners.before.attach.dapui_config = dapui.open
+		dap.listeners.before.event_terminated.dapui_config = dapui.close
+		dap.listeners.before.event_exited.dapui_config = dapui.close
 
 		dap.adapters.codelldb = {
 			type = "server",
@@ -24,37 +28,22 @@ return {
 				program = function()
 					return vim.fn.input("Executable: ", vim.fn.getcwd() .. "/", "file")
 				end,
-				cwd = "${workspaceFolder}",
 			},
 		}
 		dap.configurations.cpp = dap.configurations.c
 
 		dap.adapters.python = { type = "executable", command = bin .. "debugpy-adapter" }
 		dap.configurations.python = {
-			{ name = "Launch", type = "python", request = "launch", program = "${file}", cwd = "${workspaceFolder}" },
+			{ name = "Launch", type = "python", request = "launch", program = "${file}" },
 		}
 
-		for _, event in ipairs({ "launch", "attach" }) do
-			dap.listeners.before[event].dapui_config = function()
-				dapui.open()
-			end
-		end
-		for _, event in ipairs({ "event_terminated", "event_exited" }) do
-			dap.listeners.before[event].dapui_config = function()
-				dapui.close()
-			end
-		end
-
-		local map = function(lhs, rhs, desc)
-			vim.keymap.set("n", "<leader>" .. lhs, rhs, { desc = "DAP " .. desc })
-		end
-		map("dt", dap.toggle_breakpoint, "toggle breakpoint")
-		map("dc", dap.continue, "continue")
-		map("do", dap.step_over, "step over")
-		map("di", dap.step_into, "step into")
-		map("dO", dap.step_out, "step out")
-		map("dx", dap.terminate, "terminate")
-		map("du", dapui.toggle, "toggle UI")
-		map("de", dapui.eval, "eval expression")
+		vim.keymap.set("n", "<leader>dt", dap.toggle_breakpoint)
+		vim.keymap.set("n", "<leader>dc", dap.continue)
+		vim.keymap.set("n", "<leader>do", dap.step_over)
+		vim.keymap.set("n", "<leader>di", dap.step_into)
+		vim.keymap.set("n", "<leader>dO", dap.step_out)
+		vim.keymap.set("n", "<leader>dx", dap.terminate)
+		vim.keymap.set("n", "<leader>du", dapui.toggle)
+		vim.keymap.set("n", "<leader>de", dapui.eval)
 	end,
 }
