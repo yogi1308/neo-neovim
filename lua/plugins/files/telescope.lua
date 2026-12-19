@@ -15,6 +15,7 @@ return {
 			vim.keymap.set("n", "<leader>fk", "<cmd>Telescope keymaps<CR>", { desc = "Telescope Find keymaps" })
 			vim.keymap.set("n", "<leader>fo", "<cmd>Telescope oldfiles<CR>", { desc = "Telescope open recent files" })
 			vim.keymap.set("n", "<leader>fR", "<cmd>Telescope registers<CR>", { desc = "Telescope open registers" })
+			vim.keymap.set("n", "<leader>fn", "<cmd>Telescope notify<CR>", { desc = "Telescope notification history" })
 
 			vim.keymap.set("n", "<leader>fa", function()
 				builtin.find_files({ hidden = true, no_ignore = true })

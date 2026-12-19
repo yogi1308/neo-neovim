@@ -62,7 +62,9 @@ return {
 		"nvim-mini/mini.pairs",
 		version = "*",
 		config = function()
-			require("mini.pairs").setup()
+			require("mini.pairs").setup({
+				modes = { insert = true, command = true, terminal = false },
+			})
 		end,
 	},
 	{ "windwp/nvim-ts-autotag", opts = {} },

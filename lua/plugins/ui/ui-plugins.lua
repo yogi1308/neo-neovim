@@ -2,9 +2,33 @@ return {
 	{
 		"nvim-lualine/lualine.nvim",
 		dependencies = { "nvim-tree/nvim-web-devicons" },
-		opts = {},
+		opts = {
+			sections = {
+				lualine_x = {
+					"searchcount",
+					"encoding",
+					"fileformat",
+					"filetype",
+					"lsp_status",
+				},
+			},
+		},
 	},
-	{ "rcarriga/nvim-notify" },
+	{
+		"rcarriga/nvim-notify",
+		lazy = false,
+		---@module "notify"
+		---@type notify.Config
+		opts = { render = "compact", animate = "fade_in_slide_out"},
+		config = function(_, opts)
+			require("notify").setup(opts)
+			vim.notify = require("notify")
+
+			vim.keymap.set("n", "<Esc>", function()
+				require("notify").dismiss({ silent = true })
+			end, { desc = "Dismiss notifications" })
+		end,
+	},
 	{
 		"sphamba/smear-cursor.nvim",
 		---@module "smear_cursor"
