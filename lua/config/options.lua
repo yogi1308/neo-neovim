@@ -42,3 +42,30 @@ vim.api.nvim_create_autocmd({ "TextChanged", "FocusLost" }, {
 		end
 	end,
 })
+
+-- Persistent undo history across sessions
+vim.opt.undofile = true
+
+-- Keep cursor 10 lines from top/bottom edge when scrolling
+vim.opt.scrolloff = 10
+
+-- Always reserve space for signs (diagnostics, Git changes, etc.). Without this the text shifts when they appear
+vim.opt.signcolumn = "yes"
+
+-- Open horizontal splits below the current window. Opens above by default
+vim.opt.splitbelow = true
+
+-- Case-insensitive search by default
+vim.opt.ignorecase = true
+
+-- Make searches case-sensitive when uppercase letters are used
+vim.opt.smartcase = true
+
+-- Open terminal in bottom split (40% height)
+vim.keymap.set("n", "<leader>tt", function()
+	vim.cmd("botright split")
+	vim.cmd("resize " .. math.floor(vim.o.lines * 0.4))
+	vim.cmd("terminal")
+	vim.cmd("startinsert")
+end, { desc = "Open terminal" })
+
