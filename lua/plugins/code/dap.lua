@@ -3,7 +3,7 @@ return {
 	dependencies = { "nvim-neotest/nvim-nio", "rcarriga/nvim-dap-ui" },
 
 	init = function() -- install debug adapters via Mason
-		require("config.mason")({ "codelldb", "debugpy" })
+		require("helpers").install_mason({ "codelldb", "debugpy" })
 	end,
 
 	config = function() -- configure UI, adapters and keymaps

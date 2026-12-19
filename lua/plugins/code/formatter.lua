@@ -3,7 +3,7 @@ return {
 	event = { "BufWritePre" },
 
 	init = function() -- makes sure the formatters by installed
-		require("config.mason")({ "prettier", "ruff", "shfmt", "stylua", "taplo", "clang-format" })
+		require("helpers").install_mason({ "prettier", "ruff", "shfmt", "stylua", "taplo", "clang-format" })
 	end,
 
 	---@module "conform"

@@ -2,7 +2,7 @@ return {
 	"mfussenegger/nvim-lint",
 
 	init = function() -- install linters via Mason
-		require("config.mason")({ "shellcheck", "markdownlint-cli2" })
+		require("helpers").install_mason({ "shellcheck", "markdownlint-cli2" })
 	end,
 
 	config = function() -- configure linters on open/save

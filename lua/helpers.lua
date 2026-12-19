@@ -1,4 +1,6 @@
-return function(names)
+local M = {}
+
+function M.install_mason(names)
 	local registry = require("mason-registry")
 	for _, name in ipairs(names) do
 		local pkg = registry.get_package(name)
@@ -7,3 +9,5 @@ return function(names)
 		end
 	end
 end
+
+return M
