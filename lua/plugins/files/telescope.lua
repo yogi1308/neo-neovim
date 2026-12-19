@@ -11,8 +11,9 @@ return {
 		vim.keymap.set("n", "<leader>ff", builtin.find_files, { desc = "Telescope find files" })
 		vim.keymap.set("n", "<leader>fg", builtin.live_grep, { desc = "Telescope live grep" })
 		vim.keymap.set("n", "<leader>fh", builtin.help_tags, { desc = "Telescope help tags" })
-		vim.keymap.set("n", "<leader>fk", ":Telescope keymaps<CR>", { desc = "Telescope Find keymaps" })
-		vim.keymap.set("n", "<leader>fo", ":Telescope oldfiles<CR>", { desc = "Telescope open recent files" })
+		vim.keymap.set("n", "<leader>fk", "<cmd>Telescope keymaps<CR>", { desc = "Telescope Find keymaps" })
+		vim.keymap.set("n", "<leader>fo", "<cmd>Telescope oldfiles<CR>", { desc = "Telescope open recent files" })
+		vim.keymap.set("n", "<leader>fR", "<cmd>Telescope registers<CR>", { desc = "Telescope open registers" })
 
 		vim.keymap.set("n", "<leader>fa", function()
 			builtin.find_files({ hidden = true, no_ignore = true })
@@ -20,7 +21,6 @@ return {
 
 		vim.keymap.set("n", "<leader>fw", builtin.grep_string, { desc = "Telescope grep word under cursor" })
 		vim.keymap.set("n", "<leader>fd", builtin.diagnostics, { desc = "Telescope diagnostics" })
-		vim.keymap.set("n", "<leader>fR", builtin.lsp_references, { desc = "Telescope LSP references" })
 		vim.keymap.set("n", "<leader>fq", builtin.quickfix, { desc = "Telescope quickfix list" })
 		vim.keymap.set("n", "<leader>f:", builtin.command_history, { desc = "Telescope command history" })
 		vim.keymap.set("n", "<leader>fc", builtin.colorscheme, { desc = "Telescope colorschemes" })

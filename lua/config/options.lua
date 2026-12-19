@@ -35,7 +35,7 @@ vim.o.winborder = "rounded"
 
 -- Auto-save
 vim.o.autowriteall = true
-vim.api.nvim_create_autocmd({ "TextChanged", "FocusLost" }, {
+vim.api.nvim_create_autocmd({ "TextChanged", "FocusLost", "InsertLeave" }, {
 	callback = function()
 		if vim.bo.modified and vim.bo.buftype == "" and not vim.bo.readonly and vim.fn.expand("%") ~= "" then
 			vim.cmd("update")
@@ -68,4 +68,3 @@ vim.keymap.set("n", "<leader>tt", function()
 	vim.cmd("terminal")
 	vim.cmd("startinsert")
 end, { desc = "Open terminal" })
-
