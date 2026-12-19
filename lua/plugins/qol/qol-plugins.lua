@@ -16,31 +16,31 @@ return {
 		---@type Persistence.Config
 		opts = {},
 		keys = {
-			-- Restore the session for the current directory
+			-- Restore the workspace for the current directory
 			{
-				"<leader>qs",
+				"<leader>wr",
 				function()
 					require("persistence").load()
 				end,
-				desc = "Restore Session",
+				desc = "Restore Workspace",
 			},
 
-			-- Select a session to load
+			-- Select a workspace to load
 			{
-				"<leader>qS",
+				"<leader>ws",
 				function()
 					require("persistence").select()
 				end,
-				desc = "Select Session",
+				desc = "Select Workspace",
 			},
 
-			-- Restore the last session
+			-- Restore the last workspace
 			{
-				"<leader>ql",
+				"<leader>wl",
 				function()
 					require("persistence").load({ last = true })
 				end,
-				desc = "Restore Last Session",
+				desc = "Restore Last Workspace",
 			},
 		},
 	},
