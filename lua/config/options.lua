@@ -11,7 +11,7 @@ vim.cmd("set softtabstop=4") -- backspace deletes 4 spaces
 vim.cmd("set shiftwidth=4") -- indent = 4 spaces
 
 -- Show inline diagnostics
-vim.diagnostic.config({ virtual_text = true, })
+vim.diagnostic.config({ virtual_text = true })
 
 -- Line numbers
 vim.opt.number = true
@@ -32,3 +32,13 @@ vim.api.nvim_create_autocmd("TextYankPost", {
 
 -- adds borders which is picked up by blink.cmp. without this blink.cmp loses its borders
 vim.o.winborder = "rounded"
+
+-- Auto-save
+vim.o.autowriteall = true
+vim.api.nvim_create_autocmd({ "TextChanged", "FocusLost" }, {
+	callback = function()
+		if vim.bo.modified and vim.bo.buftype == "" and not vim.bo.readonly and vim.fn.expand("%") ~= "" then
+			vim.cmd("update")
+		end
+	end,
+})
