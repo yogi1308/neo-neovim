@@ -1,6 +1,8 @@
 return {{
     "folke/lazydev.nvim",
     ft = "lua", -- only load on lua files
+    ---@module "lazydev"
+    ---@type lazydev.Config
     opts = {
       library = {
         "blink.lib",

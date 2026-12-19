@@ -9,7 +9,9 @@ return {
     },
     lazy = false, -- neo-tree will lazily load itself
     	config = function()
-		require("neo-tree").setup({
+		---@module "neo-tree"
+		---@type neotree.Config
+		local opts = {
 			filesystem = {
 				window = {
 					mappings = {
@@ -17,7 +19,8 @@ return {
 					},
 				},
 			},
-		})
+		}
+		require("neo-tree").setup(opts)
 		vim.keymap.set("n", "<leader>nn", function()
 			vim.cmd("Neotree filesystem toggle left")
 		end, { desc = "Opens Filesystem using Neo-tree to the left" })

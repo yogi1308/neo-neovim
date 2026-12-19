@@ -6,6 +6,8 @@ return {{
 {'rcarriga/nvim-notify'},
 {
   "sphamba/smear-cursor.nvim",
+  ---@module "smear_cursor"
+  ---@type SmearCursor.Config
   opts = {},
 },
 {

@@ -1,6 +1,8 @@
 return {
     {
         "lewis6991/gitsigns.nvim",
+        ---@module "gitsigns"
+        ---@type Gitsigns.Config
         opts = {},
         keys = {
             { "<leader>gs", ":Gitsigns stage_hunk<CR>", desc = "Gitsigns Stage hunk" },
@@ -28,7 +30,7 @@ return {
             "nvim-lua/plenary.nvim",
         },
         keys = {
-            { "<leader>lg", "<cmd>LazyGit<cr>", desc = "LazyGit" }
+            { "<leader>lg", ":LazyGit<CR>", desc = "LazyGit" }
         },
         config = function()
             require("telescope").load_extension("lazygit")
