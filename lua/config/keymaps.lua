@@ -27,3 +27,12 @@ map("n", "<A-k>", "<cmd>move .-2<CR>==", { desc = "Move line up" })
 map("n", "<A-j>", "<cmd>move .+1<CR>==", { desc = "Move line down" })
 map("v", "<A-k>", ":move '<-2<CR>gv=gv", { desc = "Move selection up" })
 map("v", "<A-j>", ":move '>+1<CR>gv=gv", { desc = "Move selection down" })
+
+-- Replace word under cursor in current file (with confirmation)
+map("n", "<leader>ss", function()
+	local word = vim.fn.expand("<cword>")
+	local replace = vim.fn.input("Replace '" .. word .. "' with: ")
+	if replace ~= "" then
+		vim.cmd(string.format("%%s/\\<%s\\>/%s/gc", word, replace))
+	end
+end)

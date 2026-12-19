@@ -24,6 +24,14 @@ return {
 						},
 					},
 					lualine_x = {
+						{
+							function()
+								local reg = vim.fn.reg_recording()
+								return reg ~= "" and "recording @" .. reg or ""
+							end,
+							color = { fg = "#ff9e64" },
+						},
+
 						"searchcount",
 						"encoding",
 						"fileformat",
@@ -46,7 +54,7 @@ return {
 			vim.notify = require("notify")
 
 			vim.keymap.set("n", "<Esc>", function()
-			require("notify").dismiss({ silent = true, pending = true })
+				require("notify").dismiss({ silent = true, pending = true })
 			end, { desc = "Dismiss notifications" })
 		end,
 	},

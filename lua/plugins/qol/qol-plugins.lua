@@ -8,7 +8,6 @@ return {
 			preset = "helix",
 		},
 	},
-	-- Lua
 	{
 		"folke/persistence.nvim",
 		event = "BufReadPre", -- This ensures it only loads when you open a file
@@ -94,5 +93,15 @@ return {
 				end,
 			})
 		end,
+	},
+	{
+		"folke/todo-comments.nvim",
+		dependencies = { "nvim-lua/plenary.nvim" },
+		opts = {},
+		keys = {
+			{ "<leader>tt", "<cmd>TodoTelescope<CR>", desc = "Search TODO comments" },
+			{ "<leader>tq", "<cmd>TodoQuickFix<CR>", desc = "TODO comments to quickfix" },
+			{ "<leader>tl", "<cmd>TodoLocList<CR>", desc = "TODO comments to location list" },
+		},
 	},
 }
