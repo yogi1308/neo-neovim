@@ -58,40 +58,39 @@ return {
 			},
 		},
 	},
-    {
-        "nvim-mini/mini.pairs",
-        version = "*",
-        config = function()
-            require("mini.pairs").setup()
-        end,
-    },
+	{
+		"nvim-mini/mini.pairs",
+		version = "*",
+		config = function()
+			require("mini.pairs").setup()
+		end,
+	},
 	{ "windwp/nvim-ts-autotag", opts = {} },
-        {
-        'sudo-tee/opencode.nvim',
-        dependencies = {
-            {
-                'MeanderingProgrammer/render-markdown.nvim',
-                opts = {
-                    anti_conceal = { enabled = false },
-                    file_types = { 'markdown', 'opencode_output' },
-                },
-                ft = { 'markdown', 'opencode_output' },
-            },
-        },
-        opts = {},
-        config = function(_, opts)
-            require("opencode").setup(opts)
-            -- render-markdown only conceals when conceallevel > 0; the output
-            -- window inherits the global 0, so markdown showed raw.
-            vim.api.nvim_create_autocmd({ "FileType", "WinEnter" }, {
-                callback = function()
-                    if vim.bo.filetype == "opencode_output" then
-                        vim.wo.conceallevel = 2
-                        vim.wo.concealcursor = "nc"
-                    end
-                end,
-            })
-        end,
-    },
-
+	{
+		"sudo-tee/opencode.nvim",
+		dependencies = {
+			{
+				"MeanderingProgrammer/render-markdown.nvim",
+				opts = {
+					anti_conceal = { enabled = false },
+					file_types = { "markdown", "opencode_output" },
+				},
+				ft = { "markdown", "opencode_output" },
+			},
+		},
+		opts = {},
+		config = function(_, opts)
+			require("opencode").setup(opts)
+			-- render-markdown only conceals when conceallevel > 0; the output
+			-- window inherits the global 0, so markdown showed raw.
+			vim.api.nvim_create_autocmd({ "FileType", "WinEnter" }, {
+				callback = function()
+					if vim.bo.filetype == "opencode_output" then
+						vim.wo.conceallevel = 2
+						vim.wo.concealcursor = "nc"
+					end
+				end,
+			})
+		end,
+	},
 }
