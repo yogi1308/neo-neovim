@@ -1,11 +1,18 @@
 return {
     {
         "mason-org/mason.nvim",
+        ---@module "mason"
+        ---@type MasonSettings
         opts = {}
     },
     {
         "mason-org/mason-lspconfig.nvim",
+        ---@module "mason-lspconfig"
+        ---@type MasonLspconfigSettings
         opts = {
+            automatic_enable = {
+                exclude = { "taplo" },
+            },
             ensure_installed = {
                 "bashls",
                 "clangd",
@@ -24,7 +31,12 @@ return {
             },
         },
         dependencies = {
-            { "mason-org/mason.nvim", opts = {} },
+            {
+                "mason-org/mason.nvim",
+                ---@module "mason"
+                ---@type MasonSettings
+                opts = {},
+            },
             "neovim/nvim-lspconfig",
         },
     }
