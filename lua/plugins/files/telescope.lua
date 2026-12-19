@@ -8,7 +8,23 @@ return {
 			{ "nvim-telescope/telescope-fzf-native.nvim", build = "make" },
 		},
 		config = function()
+			local telescope = require("telescope")
 			local builtin = require("telescope.builtin")
+
+			-- Trouble integration
+			local open_with_trouble = require("trouble.sources.telescope").open
+
+			-- Use this to add more results without clearing the trouble list
+			local add_to_trouble = require("trouble.sources.telescope").add
+
+			telescope.setup({
+				defaults = {
+					mappings = {
+						i = { ["<A-t>"] = open_with_trouble },
+						n = { ["<A-t>"] = open_with_trouble },
+					},
+				},
+			})
 			vim.keymap.set("n", "<leader>ff", builtin.find_files, { desc = "Telescope find files" })
 			vim.keymap.set("n", "<leader>fg", builtin.live_grep, { desc = "Telescope live grep" })
 			vim.keymap.set("n", "<leader>fh", builtin.help_tags, { desc = "Telescope help tags" })

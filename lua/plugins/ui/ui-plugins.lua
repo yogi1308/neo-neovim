@@ -1,31 +1,52 @@
 return {
 	{
 		"nvim-lualine/lualine.nvim",
-		dependencies = { "nvim-tree/nvim-web-devicons" },
-		opts = {
-			sections = {
-				lualine_x = {
-					"searchcount",
-					"encoding",
-					"fileformat",
-					"filetype",
-					"lsp_status",
-				},
-			},
+		dependencies = {
+			"nvim-tree/nvim-web-devicons",
+			"folke/trouble.nvim",
 		},
+		opts = function()
+			local symbols = require("trouble").statusline({
+				mode = "lsp_document_symbols",
+				groups = {},
+				title = false,
+				filter = { range = true },
+				format = "{kind_icon}{symbol.name:Normal}",
+				hl_group = "lualine_c_normal",
+			})
+
+			return {
+				sections = {
+					lualine_c = {
+						{
+							symbols.get,
+							cond = symbols.has,
+						},
+					},
+					lualine_x = {
+						"searchcount",
+						"encoding",
+						"fileformat",
+						"filetype",
+						"lsp_status",
+					},
+				},
+			}
+		end,
 	},
+
 	{
 		"rcarriga/nvim-notify",
 		lazy = false,
 		---@module "notify"
 		---@type notify.Config
-		opts = { render = "compact", animate = "fade_in_slide_out", merge_duplicates = true},
+		opts = { render = "compact", animate = "fade_in_slide_out", merge_duplicates = true },
 		config = function(_, opts)
 			require("notify").setup(opts)
 			vim.notify = require("notify")
 
 			vim.keymap.set("n", "<Esc>", function()
-				require("notify").dismiss({ silent = true, pending = true })
+			require("notify").dismiss({ silent = true, pending = true })
 			end, { desc = "Dismiss notifications" })
 		end,
 	},
