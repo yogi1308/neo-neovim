@@ -24,7 +24,11 @@ return {
 			dashboard.button("e", "  > New file", "<cmd>ene <BAR> startinsert <CR>"),
 			dashboard.button("r", "  > Recent", "<cmd>Telescope oldfiles<CR>"),
 			dashboard.button("g", "  > Find Text", "<cmd>Telescope live_grep<CR>"),
-			dashboard.button("p", "  > Projects", "<cmd>Telescope file_browser path=~/projects<CR>"),
+			dashboard.button(
+				"p",
+				"  > Projects",
+				"<cmd>lua require('telescope.builtin').find_files({ cwd = vim.fn.expand('~/projects'), hidden = true })<CR>"
+			),
 			dashboard.button("c", "  > Config", "<cmd>e $MYVIMRC | cd ~/projects/neo-nvim<CR>"),
 			dashboard.button("l", "  > Lazy", "<cmd>Lazy<CR>"),
 			dashboard.button("w", "  > Restore Workspace", "<cmd>lua require('persistence').load()<CR>"),
