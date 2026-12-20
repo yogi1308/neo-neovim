@@ -9,7 +9,7 @@ return {
 				always_show_bufferline = true,
 				indicator = { style = "underline" },
 				offsets = {},
-				diagnostics_indicator = function(count, level, diagnostics_dict, context)
+				diagnostics_indicator = function(count, level, diagnostics_dict, context) -- TODO: warnings and diagnostics and errors should be shown in the buffers. this should have done it. investiate. 
 					local icon = level:match("error") and " " or " "
 					return " " .. icon .. count
 				end,

@@ -44,7 +44,7 @@ return {
 	},
 
 	{
-		"rcarriga/nvim-notify",
+		"rcarriga/nvim-notify",  -- TODO: better notification integration
 		lazy = false,
 		---@module "notify"
 		---@type notify.Config

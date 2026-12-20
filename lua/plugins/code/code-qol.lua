@@ -15,4 +15,5 @@ return {
 			},
 		},
 	},
-}
+} -- TODO: p5.js plugin, 
+-- TODO: also consider diffview.nvim

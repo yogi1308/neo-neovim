@@ -25,6 +25,18 @@ return {
 					},
 				},
 			})
+
+			-- Show line numbers in Telescope preview
+			vim.api.nvim_create_autocmd("User", {
+				pattern = "TelescopePreviewerLoaded",
+				callback = function(args)
+					if args.data.filetype ~= "help" then
+						vim.wo.number = true
+						vim.wo.relativenumber = false
+					end
+				end,
+			})
+
 			vim.keymap.set("n", "<leader>ff", builtin.find_files, { desc = "Telescope find files" })
 			vim.keymap.set("n", "<leader>fg", builtin.live_grep, { desc = "Telescope live grep" })
 			vim.keymap.set("n", "<leader>fh", builtin.help_tags, { desc = "Telescope help tags" })

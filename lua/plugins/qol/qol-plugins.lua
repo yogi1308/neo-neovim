@@ -96,12 +96,13 @@ return {
 	},
 	{
 		"folke/todo-comments.nvim",
+		lazy = false,
 		dependencies = { "nvim-lua/plenary.nvim" },
 		opts = {},
 		keys = {
 			{ "<leader>tt", "<cmd>TodoTelescope<CR>", desc = "Search TODO comments" },
 			{ "<leader>tq", "<cmd>TodoQuickFix<CR>", desc = "TODO comments to quickfix" },
-			{ "<leader>tl", "<cmd>TodoLocList<CR>", desc = "TODO comments to location list" },
 		},
 	},
+	{ "iamyoki/buffer-reopen.nvim", opts = {} },
 }

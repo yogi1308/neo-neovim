@@ -59,3 +59,6 @@ map("n", "<C-A-h>", "<C-w>h")
 map("n", "<C-A-j>", "<C-w>j")
 map("n", "<C-A-k>", "<C-w>k")
 map("n", "<C-A-l>", "<C-w>l")
+
+-- type checkhealth on cmdline
+vim.keymap.set("n", "<leader>ch", ":checkhealth ", { desc = "Checkhealth" })
