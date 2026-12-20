@@ -18,9 +18,6 @@ map({ "n", "x" }, "<leader>D", '"_d', { desc = "Delete without overwriting clipb
 -- Delete to system clipboard
 map({ "n", "x" }, "<leader>d", '"+d', { desc = "Delete to system clipboard", })
 
--- Paste from system clipboard
-map("n", "<leader>p", '"+p', { desc = "Paste from system clipboard" })
-
 -- Paste over by delting to the black hole register
 map("x", "<leader>P", '"_dp', { desc = "Replace selection witout overwriting the register" })
 
