@@ -29,9 +29,9 @@ vim.api.nvim_create_autocmd("CmdlineLeave", {
         local cmd = vim.fn.getcmdline()
         if cmd == "" or cmd:match("^%s*redir") then return end
         vim.g.__cmd_out = ""
-        if not pcall(vim.cmd, "redir => g:__cmd_out") then return end
+        if not pcall(function() vim.cmd("redir => g:__cmd_out") end) then return end
         vim.schedule(function()
-            pcall(vim.cmd, "redir END")
+            pcall(function() vim.cmd("redir END") end)
             record(cmd, vim.g.__cmd_out)
         end)
     end,

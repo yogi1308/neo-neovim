@@ -28,6 +28,7 @@ return {
 		-- Uses the nearest .venv's python (searching upward), else system python.
 		local function python_cmd()
 			local venv = vim.fn.findfile(".venv/bin/python", vim.fn.expand("%:p:h") .. ";")
+			---@cast venv string
 			local py = venv ~= "" and vim.fn.fnamemodify(venv, ":p") or "python"
 			return sh(py) .. " " .. sh(vim.fn.expand("%:p"))
 		end
@@ -35,6 +36,7 @@ return {
 		-- Nearest Makefile folder (searching upward), or nil.
 		local function make_dir()
 			local mk = vim.fn.findfile("Makefile", vim.fn.expand("%:p:h") .. ";")
+			---@cast mk string
 			return mk ~= "" and vim.fn.fnamemodify(mk, ":p:h") or nil
 		end
 

@@ -2,8 +2,6 @@ return {
 	{
 		"kosayoda/nvim-lightbulb",
 		event = "LspAttach",
-		---@module "nvim-lightbulb"
-		---@type NvimLightbulb.Config
 		opts = {
 			priority = 20,
 			sign = { enabled = true, text = "💡" },
@@ -39,4 +37,3 @@ return {
 		end,
 	},
 }
--- TODO: also consider diffview.nvim

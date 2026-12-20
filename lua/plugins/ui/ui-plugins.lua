@@ -48,7 +48,7 @@ return {
 		lazy = false,
 		---@module "notify"
 		---@type notify.Config
-		opts = { render = "compact", merge_duplicates = true },
+		opts = { render = "compact", merge_duplicates = true, background_colour = "#0a0c10" },
 		config = function(_, opts)
 			require("notify").setup(opts)
 			vim.notify = require("notify")

@@ -27,6 +27,9 @@ return {
 			dashboard.button("p", "  > Projects", "<cmd>Telescope file_browser path=~/projects<CR>"),
 			dashboard.button("c", "  > Config", "<cmd>e $MYVIMRC | cd ~/projects/neo-nvim<CR>"),
 			dashboard.button("l", "  > Lazy", "<cmd>Lazy<CR>"),
+			dashboard.button("w", "  > Restore Workspace", "<cmd>lua require('persistence').load()<CR>"),
+			dashboard.button("s", "  > Select Workspace", "<cmd>lua require('persistence').select()<CR>"),
+			dashboard.button("W", "  > Restore Last Workspace", "<cmd>lua require('persistence').load({ last = true })<CR>"),
 			dashboard.button("q", "  > Quit NVIM", "<cmd>qa<CR>"),
 		}
 

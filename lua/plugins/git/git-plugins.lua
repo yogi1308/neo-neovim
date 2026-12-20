@@ -2,8 +2,6 @@ return {
 	{
 		"lewis6991/gitsigns.nvim",
 		lazy = false,
-		---@module "gitsigns"
-		---@type Gitsigns.Config
 		opts = {},
 		keys = {
 			{ "<leader>gs", "<cmd>Gitsigns stage_hunk<CR>", desc = "Gitsigns Stage hunk" },
