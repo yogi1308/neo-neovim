@@ -26,6 +26,8 @@ return {
 				},
 			})
 
+			telescope.load_extension("notify")
+
 			-- Show line numbers in Telescope preview
 			vim.api.nvim_create_autocmd("User", {
 				pattern = "TelescopePreviewerLoaded",

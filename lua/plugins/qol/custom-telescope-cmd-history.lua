@@ -107,7 +107,9 @@ local function command_picker()
                     local ok, res = pcall(vim.api.nvim_exec2, item.cmd, { output = true })
                     local out = clean(ok and res.output or tostring(res))
                     if out ~= "" then
-                        vim.api.nvim_echo({ { out, ok and "Normal" or "ErrorMsg" } }, false, {})
+                        vim.notify(out, ok and vim.log.levels.INFO or vim.log.levels.ERROR, {
+                            title = ":" .. item.cmd,
+                        })
                     end
                     record(item.cmd, out)
                 end)

@@ -38,7 +38,7 @@ vim.o.autowriteall = true
 vim.api.nvim_create_autocmd({ "TextChanged", "FocusLost", "InsertLeave" }, {
 	callback = function()
 		if vim.bo.modified and vim.bo.buftype == "" and not vim.bo.readonly and vim.fn.expand("%") ~= "" then
-			vim.cmd("update")
+			vim.cmd("silent update")
 		end
 	end,
 })
@@ -60,6 +60,10 @@ vim.opt.ignorecase = true
 
 -- Make searches case-sensitive when uppercase letters are used
 vim.opt.smartcase = true
+
+-- Only suppress messages that are still visible on screen with cmdheight=0
+-- W: no "written" message on autosave (:update), u: no undo/redo change messages
+vim.opt.shortmess:append("Wu")
 
 -- REQUIRED BY TINY-CMDLINE.NVIM
 -- Enable native UI2

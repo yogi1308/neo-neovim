@@ -44,11 +44,11 @@ return {
 	},
 
 	{
-		"rcarriga/nvim-notify",  -- TODO: better notification integration
+		"rcarriga/nvim-notify",
 		lazy = false,
 		---@module "notify"
 		---@type notify.Config
-		opts = { render = "compact", animate = "fade_in_slide_out", merge_duplicates = true },
+		opts = { render = "compact", merge_duplicates = true },
 		config = function(_, opts)
 			require("notify").setup(opts)
 			vim.notify = require("notify")
