@@ -1,0 +1,85 @@
+return {
+	{
+		"nvim-lualine/lualine.nvim",
+		dependencies = {
+			"nvim-tree/nvim-web-devicons",
+			"folke/trouble.nvim",
+		},
+		opts = function()
+			local symbols = require("trouble").statusline({
+				mode = "lsp_document_symbols",
+				groups = {},
+				title = false,
+				filter = { range = true },
+				format = "{kind_icon}{symbol.name:Normal}",
+				hl_group = "lualine_c_normal",
+			})
+
+			return {
+				sections = {
+					lualine_c = {
+						{
+							symbols.get,
+							cond = symbols.has,
+						},
+					},
+					lualine_x = {
+						{
+							function()
+								local reg = vim.fn.reg_recording()
+								return reg ~= "" and "recording @" .. reg or ""
+							end,
+							color = { fg = "#ff9e64" },
+						},
+
+						"%S",
+						"searchcount",
+						"encoding",
+						"fileformat",
+						"filetype",
+						"lsp_status",
+					},
+				},
+			}
+		end,
+	},
+
+	{
+		"rcarriga/nvim-notify",
+		lazy = false,
+		---@module "notify"
+		---@type notify.Config
+		opts = { render = "compact", merge_duplicates = true, background_colour = "#0a0c10" },
+		config = function(_, opts)
+			require("notify").setup(opts)
+			vim.notify = require("notify")
+		end,
+		keys = {
+			{
+				"<Esc>",
+				function() require("notify").dismiss({ silent = true, pending = true }) end,
+				desc = "Dismiss notifications",
+			},
+		},
+	},
+	{
+		"sphamba/smear-cursor.nvim",
+		---@module "smear_cursor"
+		---@type SmearCursor.Config
+		opts = {},
+	},
+	{
+		"karb94/neoscroll.nvim",
+		opts = {},
+	},
+	{
+		"rachartier/tiny-cmdline.nvim",
+		opts = {
+			native_types = {},
+			menu_col_offset = 1,
+			title = {
+				enabled = true,
+			},
+		},
+	},
+}

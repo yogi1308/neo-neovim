@@ -55,3 +55,6 @@ vim.opt.shortmess:append("Wu")
 -- Enable native UI2
 require("vim._core.ui2").enable({})
 vim.opt.cmdheight = 0
+
+-- Show pending commands/operators in the statusline instead of the hidden cmdline
+vim.opt.showcmdloc = "statusline"
