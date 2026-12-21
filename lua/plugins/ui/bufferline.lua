@@ -1,36 +1,62 @@
+local function jump_to(position) require("bufferline").go_to(position, true) end
+
+local function goto_buffer(first)
+	local digits = first
+	while true do
+		local key = vim.fn.getcharstr()
+		if key == "b" then
+			jump_to(tonumber(digits))
+			return
+		elseif key == "\27" then
+			return
+		elseif key:match("^%d$") then
+			digits = digits .. key
+		else
+			vim.api.nvim_feedkeys(key, "ni", false)
+			return
+		end
+	end
+end
+
 return {
 	"akinsho/bufferline.nvim",
 	version = "*",
 	dependencies = "nvim-tree/nvim-web-devicons",
-	config = function()
-		require("bufferline").setup({
-			options = {
-				numbers = "ordinal",
-				always_show_bufferline = true,
-				indicator = { style = "underline" },
-				offsets = {},
-				diagnostics = "nvim_lsp",
-				diagnostics_indicator = function(count, level)
-					local icon = level:match("error") and " " or " "
-					return " " .. icon .. count
-				end,
-			},
-		})
-		vim.keymap.set("n", "<S-l>", "<cmd>BufferLineCycleNext<CR>", { desc = "Next buffer" })
-		vim.keymap.set("n", "<S-h>", "<cmd>BufferLineCyclePrev<CR>", { desc = "Prev buffer" })
-		vim.keymap.set("n", "<A-l>", "<cmd>BufferLineMoveNext<CR>", { desc = "Move buffer(tabs) right" })
-		vim.keymap.set("n", "<A-h>", "<cmd>BufferLineMovePrev<CR>", { desc = "Move buffer(tabs) left" })
-		vim.keymap.set("n", "<leader>bd", "<cmd>bdelete!<CR>", { desc = "Close current buffer" })
-		vim.keymap.set( "n", "<leader>bo", "<cmd>BufferLineCloseOthers<CR>", { desc = "Close all buffers except the current one" })
-		vim.keymap.set("n", "<leader>1", "<cmd>BufferLineGoToBuffer 1<CR>", { desc = "Buffer 1" })
-		vim.keymap.set("n", "<leader>2", "<cmd>BufferLineGoToBuffer 2<CR>", { desc = "Buffer 2" })
-		vim.keymap.set("n", "<leader>3", "<cmd>BufferLineGoToBuffer 3<CR>", { desc = "Buffer 3" })
-		vim.keymap.set("n", "<leader>4", "<cmd>BufferLineGoToBuffer 4<CR>", { desc = "Buffer 4" })
-		vim.keymap.set("n", "<leader>5", "<cmd>BufferLineGoToBuffer 5<CR>", { desc = "Buffer 5" })
-		vim.keymap.set("n", "<leader>6", "<cmd>BufferLineGoToBuffer 6<CR>", { desc = "Buffer 6" })
-		vim.keymap.set("n", "<leader>7", "<cmd>BufferLineGoToBuffer 7<CR>", { desc = "Buffer 7" })
-		vim.keymap.set("n", "<leader>8", "<cmd>BufferLineGoToBuffer 8<CR>", { desc = "Buffer 8" })
-		vim.keymap.set("n", "<leader>9", "<cmd>BufferLineGoToBuffer 9<CR>", { desc = "Buffer 9" })
-		vim.keymap.set("n", "<leader>bp", "<cmd>BufferLineTogglePin<CR>", { desc = "Toggle buffer pin" })
-	end,
+	lazy = false,
+	opts = {
+		options = {
+			numbers = "ordinal",
+			always_show_bufferline = true,
+			indicator = { style = "underline" },
+			offsets = {},
+			diagnostics = "nvim_lsp",
+			diagnostics_indicator = function(count, level)
+				local icon = level:match("error") and " " or " "
+				return " " .. icon .. count
+			end,
+		},
+	},
+	keys = {
+		{ "<S-l>", "<cmd>BufferLineCycleNext<CR>", desc = "Next buffer" },
+		{ "<S-h>", "<cmd>BufferLineCyclePrev<CR>", desc = "Prev buffer" },
+		{ "<A-l>", "<cmd>BufferLineMoveNext<CR>", desc = "Move buffer(tabs) right" },
+		{ "<A-h>", "<cmd>BufferLineMovePrev<CR>", desc = "Move buffer(tabs) left" },
+		{ "<leader>bd", "<cmd>bdelete!<CR>", desc = "Close current buffer" },
+		{ "<leader>bo", "<cmd>BufferLineCloseOthers<CR>", desc = "Close all buffers except the current one" },
+		{
+			"<leader>0",
+			function() jump_to(-1) end,
+			desc = "Last buffer",
+		},
+		{ "<leader>1", function() goto_buffer("1") end, desc = "Go to buffer (end with b)" },
+		{ "<leader>2", function() goto_buffer("2") end, desc = "Go to buffer (end with b)" },
+		{ "<leader>3", function() goto_buffer("3") end, desc = "Go to buffer (end with b)" },
+		{ "<leader>4", function() goto_buffer("4") end, desc = "Go to buffer (end with b)" },
+		{ "<leader>5", function() goto_buffer("5") end, desc = "Go to buffer (end with b)" },
+		{ "<leader>6", function() goto_buffer("6") end, desc = "Go to buffer (end with b)" },
+		{ "<leader>7", function() goto_buffer("7") end, desc = "Go to buffer (end with b)" },
+		{ "<leader>8", function() goto_buffer("8") end, desc = "Go to buffer (end with b)" },
+		{ "<leader>9", function() goto_buffer("9") end, desc = "Go to buffer (end with b)" },
+		{ "<leader>bp", "<cmd>BufferLineTogglePin<CR>", desc = "Toggle buffer pin" },
+	},
 }

@@ -52,11 +52,14 @@ return {
 		config = function(_, opts)
 			require("notify").setup(opts)
 			vim.notify = require("notify")
-
-			vim.keymap.set("n", "<Esc>", function()
-				require("notify").dismiss({ silent = true, pending = true })
-			end, { desc = "Dismiss notifications" })
 		end,
+		keys = {
+			{
+				"<Esc>",
+				function() require("notify").dismiss({ silent = true, pending = true }) end,
+				desc = "Dismiss notifications",
+			},
+		},
 	},
 	{
 		"sphamba/smear-cursor.nvim",
@@ -70,15 +73,12 @@ return {
 	},
 	{
 		"rachartier/tiny-cmdline.nvim",
-		config = function()
-			vim.o.cmdheight = 0
-			require("tiny-cmdline").setup({
-				native_types = {},
-				menu_col_offset = 1,
-				title = {
-					enabled = true,
-				},
-			})
-		end,
+		opts = {
+			native_types = {},
+			menu_col_offset = 1,
+			title = {
+				enabled = true,
+			},
+		},
 	},
 }

@@ -1,6 +1,9 @@
 return {
 	"goolord/alpha-nvim",
 	event = "VimEnter",
+	keys = {
+		{ "<leader>al", "<cmd>Alpha<CR>", desc = "Open Alpha Dashboard" },
+	},
 	config = function()
 		local alpha = require("alpha")
 		local dashboard = require("alpha.themes.dashboard")
@@ -33,7 +36,11 @@ return {
 			dashboard.button("l", "  > Lazy", "<cmd>Lazy<CR>"),
 			dashboard.button("w", "  > Restore Workspace", "<cmd>lua require('persistence').load()<CR>"),
 			dashboard.button("s", "  > Select Workspace", "<cmd>lua require('persistence').select()<CR>"),
-			dashboard.button("W", "  > Restore Last Workspace", "<cmd>lua require('persistence').load({ last = true })<CR>"),
+			dashboard.button(
+				"W",
+				"  > Restore Last Workspace",
+				"<cmd>lua require('persistence').load({ last = true })<CR>"
+			),
 			dashboard.button("q", "  > Quit NVIM", "<cmd>qa<CR>"),
 		}
 
@@ -41,8 +48,9 @@ return {
 
 		dashboard.section.footer.val = fortune()
 
-		vim.cmd([[ autocmd FileType alpha setlocal nofoldenable ]])
-
-		vim.keymap.set("n", "<leader>al", "<cmd>Alpha<CR>", { desc = "Open Alpha Dashboard" })
+		vim.api.nvim_create_autocmd("FileType", {
+			pattern = "alpha",
+			command = "setlocal nofoldenable",
+		})
 	end,
 }
