@@ -3,11 +3,11 @@ local map = vim.keymap.set
 -- Copy entire file to system clipboard
 map("n", "<leader>yaa", 'gg"+yG', { desc = "Copy entire file to system clipboard" })
 
--- Visual entire file to system clipboard
-map("n", "<leader>vaa", "ggVG", { desc = "Select entire file to system clipboard" })
+-- Select entire file
+map("n", "<leader>vaa", "ggVG", { desc = "Select entire file" })
 
--- delete all the content from the file
-map("n", "<leader>daa", 'gg"+dG', { desc = "delete all the content from the file" })
+-- Delete all content from file
+map("n", "<leader>daa", 'gg"+dG', { desc = "Delete all content from file" })
 
 -- Yank to system clipboard (supports motions e.g. <leader>yG, <leader>y$)
 map({ "n", "v" }, "<leader>y", '"+y', { desc = "Yank to system clipboard" })
@@ -16,13 +16,17 @@ map({ "n", "v" }, "<leader>y", '"+y', { desc = "Yank to system clipboard" })
 map({ "n", "x" }, "<leader>D", '"_d', { desc = "Delete without overwriting clipboard" })
 
 -- Delete to system clipboard
-map({ "n", "x" }, "<leader>d", '"+d', { desc = "Delete to system clipboard", })
+map({ "n", "x" }, "<leader>d", '"+d', { desc = "Delete to system clipboard" })
 
--- Paste over by delting to the black hole register
-map("x", "<leader>P", '"_dp', { desc = "Replace selection witout overwriting the register" })
+-- Paste over by deleting to the black hole register
+map("x", "<leader>P", '"_dp', { desc = "Replace selection without overwriting the register" })
 
 -- shows the error/warning in a floating window
 map("n", "<leader>e", vim.diagnostic.open_float, { desc = "Show diagnostic details" })
+
+-- LSP navigation and code actions
+map("n", "gd", vim.lsp.buf.definition, { desc = "Go to definition" })
+map({ "n", "v" }, "<leader>ca", vim.lsp.buf.code_action, { desc = "Code action" })
 
 -- Move current line/s up/down
 map("n", "<A-k>", "<cmd>move .-2<CR>==", { desc = "Move line up" })
@@ -34,28 +38,22 @@ map("v", "<A-j>", ":move '>+1<CR>gv=gv", { desc = "Move selection down" })
 map("n", "<leader>ss", function()
 	local word = vim.fn.expand("<cword>")
 	local replace = vim.fn.input("Replace '" .. word .. "' with: ")
-	if replace ~= "" then
-		vim.cmd(string.format("%%s/\\<%s\\>/%s/gc", word, replace))
-	end
-end)
+	if replace ~= "" then vim.cmd(string.format("%%s/\\<%s\\>/%s/gc", word, replace)) end
+end, { desc = "Replace word under cursor" })
 
--- dont lose focus of selected text block while shifting tabs
-map("v", ">", ">gv")
-map("v", "<", "<gv")
-
--- Keep cursor centered while scrolling
-map("n", "<C-d>", "<C-d>zz")
-map("n", "<C-u>", "<C-u>zz")
+-- Don't lose focus of selected text block while shifting tabs
+map("v", ">", ">gv", { desc = "Indent selection" })
+map("v", "<", "<gv", { desc = "Unindent selection" })
 
 -- Keep search results centered
-map("n", "n", "nzzzv")
-map("n", "N", "Nzzzv")
+map("n", "n", "nzzzv", { desc = "Next search result and center" })
+map("n", "N", "Nzzzv", { desc = "Previous search result and center" })
 
 -- Jump between windows
-map("n", "<C-A-h>", "<C-w>h")
-map("n", "<C-A-j>", "<C-w>j")
-map("n", "<C-A-k>", "<C-w>k")
-map("n", "<C-A-l>", "<C-w>l")
+map("n", "<C-A-h>", "<C-w>h", { desc = "Jump to left window" })
+map("n", "<C-A-j>", "<C-w>j", { desc = "Jump to below window" })
+map("n", "<C-A-k>", "<C-w>k", { desc = "Jump to above window" })
+map("n", "<C-A-l>", "<C-w>l", { desc = "Jump to right window" })
 
 -- type checkhealth on cmdline
-vim.keymap.set("n", "<leader>ch", ":checkhealth ", { desc = "Checkhealth" })
+map("n", "<leader>ch", ":checkhealth ", { desc = "Checkhealth" })
