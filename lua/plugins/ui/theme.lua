@@ -4,7 +4,6 @@ return {
 		lazy = true,
 		---@module "tokyonight"
 		---@type tokyonight.Config
-		opts = {},
 	},
 	-- {
 	-- 	"nyoom-engineering/oxocarbon.nvim",
@@ -13,9 +12,7 @@ return {
 	{
 		"projekt0n/github-nvim-theme",
 		name = "github-theme",
-		config = function()
-			if not package.loaded["matugen"] then vim.cmd.colorscheme("github_dark_high_contrast") end
-		end,
+        config = function() vim.cmd.colorscheme("github_dark_high_contrast") end,
 	},
 	{
 		"olimorris/onedarkpro.nvim",

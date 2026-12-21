@@ -28,7 +28,12 @@ return {
 			numbers = "ordinal",
 			always_show_bufferline = true,
 			indicator = { style = "underline" },
-			offsets = {},
+            offsets = {
+                {
+                    filetype = "neo-tree",
+                    text = "File Explorer",
+                }
+            },
 			diagnostics = "nvim_lsp",
 			diagnostics_indicator = function(count, level)
 				local icon = level:match("error") and " " or " "
