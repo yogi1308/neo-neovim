@@ -8,12 +8,14 @@ return {
 			{ "nvim-telescope/telescope-ui-select.nvim", lazy = false },
 			-- optional but recommended
 			{ "nvim-telescope/telescope-fzf-native.nvim", build = "make" },
+			{ "nvim-telescope/telescope-file-browser.nvim", lazy = false },
 		},
 		keys = {
 			{ "<leader>ff", function() require("telescope.builtin").find_files() end, desc = "Telescope find files" },
 			{ "<leader>fg", function() require("telescope.builtin").live_grep() end, desc = "Telescope live grep" },
 			{ "<leader>fh", function() require("telescope.builtin").help_tags() end, desc = "Telescope help tags" },
 			{ "<leader>fk", "<cmd>Telescope keymaps<CR>", desc = "Telescope Find keymaps" },
+			{ "<leader>fb", "<cmd>Telescope file_browser<CR>", desc = "Telescope file browser" },
 			{ "<leader>fo", "<cmd>Telescope oldfiles<CR>", desc = "Telescope open recent files" },
 			{ "<leader>fR", "<cmd>Telescope registers<CR>", desc = "Telescope open registers" },
 			{ "<leader>fn", "<cmd>Telescope notify<CR>", desc = "Telescope notification history" },
@@ -74,6 +76,7 @@ return {
 
 			telescope.load_extension("notify")
 			telescope.load_extension("ui-select")
+			telescope.load_extension("file_browser")
 
 			-- Show line numbers in Telescope preview
 			vim.api.nvim_create_autocmd("User", {

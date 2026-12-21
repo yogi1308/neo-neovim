@@ -32,7 +32,7 @@ return {
 				"  > Projects",
 				"<cmd>lua require('telescope.builtin').find_files({ cwd = vim.fn.expand('~/projects'), hidden = true })<CR>"
 			),
-			dashboard.button("c", "  > Config", "<cmd>e $MYVIMRC | cd ~/projects/neo-nvim<CR>"),
+			dashboard.button("c", "  > Config", ":e $MYVIMRC | cd ~/.dotfiles/nvim/.config/nvim<CR>"),
 			dashboard.button("l", "  > Lazy", "<cmd>Lazy<CR>"),
 			dashboard.button("w", "  > Restore Workspace", "<cmd>lua require('persistence').load()<CR>"),
 			dashboard.button("s", "  > Select Workspace", "<cmd>lua require('persistence').select()<CR>"),

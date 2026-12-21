@@ -7,10 +7,14 @@ return {
 			"MunifTanjim/nui.nvim",
 			"nvim-tree/nvim-web-devicons", -- optional, but recommended
 		},
-		lazy = false, -- neo-tree will lazily load itself
 		---@module "neo-tree"
 		---@type neotree.Config
 		opts = {
+			default_component_configs = {
+				indent = {
+					indent_size = 4,
+				},
+			},
 			filesystem = {
 				window = {
 					mappings = {
