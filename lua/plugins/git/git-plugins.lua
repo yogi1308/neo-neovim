@@ -15,7 +15,6 @@ return {
 	},
 	{
 		"kdheepak/lazygit.nvim",
-		lazy = false,
 		cmd = {
 			"LazyGit",
 			"LazyGitConfig",
@@ -31,8 +30,6 @@ return {
 		keys = {
 			{ "<leader>lg", "<cmd>LazyGit<CR>", desc = "LazyGit" },
 		},
-		config = function()
-			require("telescope").load_extension("lazygit")
-		end,
+		config = function() require("telescope").load_extension("lazygit") end,
 	},
 }
