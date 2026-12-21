@@ -1,7 +1,11 @@
+local function dial(direction, mode)
+	require("dial.map").manipulate(direction, mode)
+	vim.cmd("redraw")
+end
+
 return {
 	{
 		"monaqa/dial.nvim",
-		lazy = false,
 		opts = function()
 			local augend = require("dial.augend")
 
@@ -114,39 +118,14 @@ return {
 				},
 			}
 		end,
+		keys = {
+			{ "<A-i>", function() dial("increment", "normal") end, desc = "Increment" },
+			{ "<A-d>", function() dial("decrement", "normal") end, desc = "Decrement" },
+			{ "<A-i>", function() dial("increment", "visual") end, mode = "x", desc = "Increment" },
+			{ "<A-d>", function() dial("decrement", "visual") end, mode = "x", desc = "Decrement" },
+		},
 		config = function(_, opts)
-			local map = require("dial.map")
 			local dial_config = require("dial.config")
-
-			local function dial(direction, mode)
-				map.manipulate(direction, mode)
-				vim.cmd("redraw")
-			end
-
-			vim.keymap.set("n", "<A-i>", function()
-				dial("increment", "normal")
-			end, { desc = "Increment" })
-			vim.keymap.set("n", "<A-d>", function()
-				dial("decrement", "normal")
-			end, { desc = "Decrement" })
-			vim.keymap.set("n", "g<C-a>", function()
-				dial("increment", "gnormal")
-			end, { desc = "Increment sequentially" })
-			vim.keymap.set("n", "g<C-x>", function()
-				dial("decrement", "gnormal")
-			end, { desc = "Decrement sequentially" })
-			vim.keymap.set("x", "<A-i>", function()
-				dial("increment", "visual")
-			end, { desc = "Increment" })
-			vim.keymap.set("x", "<A-d>", function()
-				dial("decrement", "visual")
-			end, { desc = "Decrement" })
-			vim.keymap.set("x", "g<C-a>", function()
-				dial("increment", "gvisual")
-			end, { desc = "Increment sequentially" })
-			vim.keymap.set("x", "g<C-x>", function()
-				dial("decrement", "gvisual")
-			end, { desc = "Decrement sequentially" })
 
 			local default = opts.groups.default
 			local groups = { default = default }
