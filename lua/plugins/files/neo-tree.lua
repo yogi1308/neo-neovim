@@ -8,22 +8,23 @@ return {
 			"nvim-tree/nvim-web-devicons", -- optional, but recommended
 		},
 		lazy = false, -- neo-tree will lazily load itself
-		config = function()
-			---@module "neo-tree"
-			---@type neotree.Config
-			local opts = {
-				filesystem = {
-					window = {
-						mappings = {
-							["Z"] = "expand_all_nodes",
-						},
+		---@module "neo-tree"
+		---@type neotree.Config
+		opts = {
+			filesystem = {
+				window = {
+					mappings = {
+						["Z"] = "expand_all_nodes",
 					},
 				},
-			}
-			require("neo-tree").setup(opts)
-			vim.keymap.set("n", "<leader>nn", function()
-				vim.cmd("Neotree filesystem toggle left")
-			end, { desc = "Opens Filesystem using Neo-tree to the left" })
-		end,
+			},
+		},
+		keys = {
+			{
+				"<leader>nn",
+				"<cmd>Neotree filesystem toggle left<CR>",
+				desc = "Opens Filesystem using Neo-tree to the left",
+			},
+		},
 	},
 }
