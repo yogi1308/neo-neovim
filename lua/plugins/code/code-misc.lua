@@ -19,6 +19,7 @@ return {
 			"nvim-lua/plenary.nvim",
 		},
 		build = "./scripts/install-p5d.sh",
+		opts = {},
 		keys = {
 			{ "<leader>p5", "<cmd>P5<cr>", desc = "p5: open menu" },
 			{ "<leader>pc", "<cmd>P5 create ", desc = "p5: create sketchspace" },
@@ -32,8 +33,5 @@ return {
 			{ "<leader>pg", "<cmd>P5 gist ", desc = "p5: create/sync gist" },
 			{ "<leader>pG", "<cmd>P5 gist sync<cr>", desc = "p5: gist sync" },
 		},
-		config = function()
-			require("p5").setup({})
-		end,
 	},
 }

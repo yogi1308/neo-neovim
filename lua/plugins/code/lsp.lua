@@ -1,6 +1,7 @@
 return {
 	{
 		"mason-org/mason-lspconfig.nvim",
+		lazy = false,
 		---@module "mason-lspconfig"
 		---@type MasonLspconfigSettings
 		opts = {
@@ -33,8 +34,8 @@ return {
 			},
 			"neovim/nvim-lspconfig",
 		},
-		vim.keymap.set("n", "gd", vim.lsp.buf.definition, {}),
-		vim.keymap.set({ "n", "v" }, "<leader>ca", vim.lsp.buf.code_action, {}),
-		vim.keymap.set("n", "<leader>ma", "<cmd>Mason<CR>", { desc = "Open Mason" }),
+		keys = {
+			{ "<leader>ma", "<cmd>Mason<CR>", desc = "Open Mason" },
+		},
 	},
 }

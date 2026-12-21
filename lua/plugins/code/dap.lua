@@ -6,6 +6,17 @@ return {
 		require("helpers").install_mason({ "codelldb", "debugpy" })
 	end,
 
+	keys = {
+		{ "<leader>dt", function() require("dap").toggle_breakpoint() end, desc = "Toggle breakpoint" },
+		{ "<leader>dc", function() require("dap").continue() end, desc = "Continue" },
+		{ "<leader>do", function() require("dap").step_over() end, desc = "Step over" },
+		{ "<leader>di", function() require("dap").step_into() end, desc = "Step into" },
+		{ "<leader>dO", function() require("dap").step_out() end, desc = "Step out" },
+		{ "<leader>dx", function() require("dap").terminate() end, desc = "Terminate" },
+		{ "<leader>du", function() require("dapui").toggle() end, desc = "Toggle DAP UI" },
+		{ "<leader>de", function() require("dapui").eval() end, desc = "Evaluate expression" },
+	},
+
 	config = function()
 		local dap, dapui = require("dap"), require("dapui")
 		local bin = vim.fn.stdpath("data") .. "/mason/bin/"
@@ -25,9 +36,7 @@ return {
 				name = "Launch",
 				type = "codelldb",
 				request = "launch",
-				program = function()
-					return vim.fn.input("Executable: ", vim.fn.getcwd() .. "/", "file")
-				end,
+				program = function() return vim.fn.input("Executable: ", vim.fn.getcwd() .. "/", "file") end,
 			},
 		}
 		dap.configurations.cpp = dap.configurations.c
@@ -36,14 +45,5 @@ return {
 		dap.configurations.python = {
 			{ name = "Launch", type = "python", request = "launch", program = "${file}" },
 		}
-
-		vim.keymap.set("n", "<leader>dt", dap.toggle_breakpoint)
-		vim.keymap.set("n", "<leader>dc", dap.continue)
-		vim.keymap.set("n", "<leader>do", dap.step_over)
-		vim.keymap.set("n", "<leader>di", dap.step_into)
-		vim.keymap.set("n", "<leader>dO", dap.step_out)
-		vim.keymap.set("n", "<leader>dx", dap.terminate)
-		vim.keymap.set("n", "<leader>du", dapui.toggle)
-		vim.keymap.set("n", "<leader>de", dapui.eval)
 	end,
 }
