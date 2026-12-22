@@ -34,4 +34,6 @@ require("lazy").setup({
 	checker = { enabled = true },
 })
 
+require("config.theme").setup()
+
 vim.keymap.set("n", "<leader>la", "<cmd>Lazy<CR>", { desc = "Open Lazy" })
