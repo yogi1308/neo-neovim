@@ -2,7 +2,7 @@ return {
 	"mfussenegger/nvim-lint",
 
 	init = function() -- install linters via Mason
-		require("helpers").install_mason({ "shellcheck", "markdownlint-cli2" })
+		require("helpers").install_mason({ "shellcheck" })
 	end,
 
 	config = function() -- configure linters on open/save
@@ -10,7 +10,6 @@ return {
 		lint.linters_by_ft = {
 			sh = { "shellcheck" },
 			bash = { "shellcheck" },
-			markdown = { "markdownlint-cli2" },
 		}
 		vim.api.nvim_create_autocmd({ "BufReadPost", "BufWritePost" }, {
 			callback = function() lint.try_lint() end,
