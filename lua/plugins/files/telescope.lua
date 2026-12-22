@@ -46,7 +46,10 @@ return {
 			},
 			{
 				"<leader>ft",
-				function() require("telescope.builtin").colorscheme({ enable_preview = true }) end,
+				function()
+					vim.opt.rtp:remove("/home/yogi/.local/share/nvim/lazy/base16-nvim")
+					require("telescope.builtin").colorscheme({ enable_preview = true })
+				end,
 				desc = "Telescope themes",
 			},
 		},
