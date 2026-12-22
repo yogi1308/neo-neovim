@@ -18,20 +18,14 @@ return {
 			return {
 				sections = {
 					lualine_c = {
+						{ require("recorder").displaySlots },
 						{
 							symbols.get,
 							cond = symbols.has,
 						},
 					},
 					lualine_x = {
-						{
-							function()
-								local reg = vim.fn.reg_recording()
-								return reg ~= "" and "recording @" .. reg or ""
-							end,
-							color = { fg = "#ff9e64" },
-						},
-
+						{ require("recorder").recordingStatus },
 						"%S",
 						"searchcount",
 						"encoding",

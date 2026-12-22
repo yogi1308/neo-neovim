@@ -61,4 +61,20 @@ return {
 		},
 	},
 	{ "iamyoki/buffer-reopen.nvim", opts = {} },
+	{
+		"chrisgrieser/nvim-recorder",
+		dependencies = "rcarriga/nvim-notify", -- optional
+		opts = {
+			slots = { "a", "b" },
+			mapping = {
+				startStopRecording = "q",
+				playMacro = "Q",
+				switchSlot = "<leader>ms",
+				editMacro = "cq",
+				deleteAllMacros = "dq",
+				yankMacro = "yq",
+				addBreakPoint = "##",
+			},
+		}, -- required even with default settings, since it calls `setup()`
+	},
 }
