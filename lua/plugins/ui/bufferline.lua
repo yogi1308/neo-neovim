@@ -27,13 +27,26 @@ return {
 		options = {
 			numbers = "ordinal",
 			always_show_bufferline = true,
+			custom_filter = function(bufnr)
+				local bt = vim.bo[bufnr].buftype
+				local ft = vim.bo[bufnr].filetype
+				local name = vim.api.nvim_buf_get_name(bufnr)
+
+				return bt == ""
+					and name ~= ""
+					and vim.fn.isdirectory(name) == 0
+					and not name:match("/%[[^/]+%]$")
+					and ft ~= "neo-tree"
+					and not ft:match("^opencode")
+					and ft ~= "smear%-cursor"
+			end,
 			indicator = { style = "underline" },
-            offsets = {
-                {
-                    filetype = "neo-tree",
-                    text = "File Explorer",
-                }
-            },
+			offsets = {
+				{
+					filetype = "neo-tree",
+					text = "File Explorer",
+				},
+			},
 			diagnostics = "nvim_lsp",
 			diagnostics_indicator = function(count, level)
 				local icon = level:match("error") and " " or " "

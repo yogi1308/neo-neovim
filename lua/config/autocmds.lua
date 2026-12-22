@@ -11,6 +11,24 @@ vim.api.nvim_create_autocmd("FileType", {
 	end,
 })
 
+-- Close non-file windows before quitting if no other file window remains
+vim.api.nvim_create_autocmd("QuitPre", {
+	callback = function()
+		local cur = vim.api.nvim_get_current_win()
+		if vim.bo[vim.api.nvim_win_get_buf(cur)].buftype ~= "" then return end
+		local special = {}
+		for _, win in ipairs(vim.api.nvim_list_wins()) do
+			if win ~= cur then
+				if vim.bo[vim.api.nvim_win_get_buf(win)].buftype == "" then return end
+				table.insert(special, win)
+			end
+		end
+		for _, win in ipairs(special) do
+			vim.api.nvim_win_close(win, true)
+		end
+	end,
+})
+
 -- Auto-save
 vim.api.nvim_create_autocmd({ "TextChanged", "FocusLost", "InsertLeave" }, {
 	callback = function()

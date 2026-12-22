@@ -32,7 +32,7 @@ return {
 	{
 		"gbprod/yanky.nvim",
 		lazy = false,
-		opts = {},
+		opts = { highlight = { on_yank = false, on_put = false } },
 		keys = {
 			{
 				"<leader>fr",
