@@ -1,7 +1,12 @@
 local map = vim.keymap.set
 
 -- Copy entire file to system clipboard
-map("n", "<leader>yaa", 'gg"+yG', { desc = "Copy entire file to system clipboard" })
+map(
+	"n",
+	"<leader>yaa",
+	'gg"+yG<C-o><Esc>:lua vim.notify("File copied to system clipboard")<CR>',
+	{ desc = "Copy entire file to system clipboard" }
+)
 
 -- Select entire file
 map("n", "<leader>vaa", "ggVG", { desc = "Select entire file" })
@@ -34,12 +39,33 @@ map("n", "<A-j>", "<cmd>move .+1<CR>==", { desc = "Move line down" })
 map("v", "<A-k>", ":move '<-2<CR>gv=gv", { desc = "Move selection up" })
 map("v", "<A-j>", ":move '>+1<CR>gv=gv", { desc = "Move selection down" })
 
+local function prompt_search_replace()
+	local search = vim.fn.input("Search: ", vim.fn.expand("<cword>"))
+	if search == "" then return end
+	local replace = vim.fn.input("Replace '" .. search .. "' with: ")
+	if replace == "" then return end
+	local pat = "\\V\\<" .. vim.fn.escape(search, "\\/") .. "\\>"
+	local repl = vim.fn.escape(replace, "&~\\/")
+	return search, string.format("%%s/%s/%s/gc", pat, repl)
+end
+
 -- Replace word under cursor in current file (with confirmation)
 map("n", "<leader>ss", function()
-	local word = vim.fn.expand("<cword>")
-	local replace = vim.fn.input("Replace '" .. word .. "' with: ")
-	if replace ~= "" then vim.cmd(string.format("%%s/\\<%s\\>/%s/gc", word, replace)) end
-end, { desc = "Replace word under cursor" })
+	local _, sub = prompt_search_replace()
+	if sub then vim.cmd(sub) end
+end, { desc = "Replace word in current file" })
+
+-- Replace word across project (with confirmation)
+map("n", "<leader>sS", function()
+	local search, sub = prompt_search_replace()
+	if not sub then return end
+	vim.cmd("silent! grep! -F -w -- " .. vim.fn.shellescape(search))
+	if #vim.fn.getqflist() == 0 then
+		vim.notify("No matches for " .. search, vim.log.levels.WARN)
+		return
+	end
+	vim.cmd("cfdo " .. sub .. " | update")
+end, { desc = "Replace word across project" })
 
 -- Don't lose focus of selected text block while shifting tabs
 map("v", ">", ">gv", { desc = "Indent selection" })

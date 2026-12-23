@@ -47,6 +47,10 @@ vim.opt.ignorecase = true
 -- Make searches case-sensitive when uppercase letters are used
 vim.opt.smartcase = true
 
+-- Use ripgrep for :grep and parse file:line:col:match output
+vim.opt.grepprg = "rg --vimgrep --smart-case"
+vim.opt.grepformat = "%f:%l:%c:%m"
+
 -- Only suppress messages that are still visible on screen with cmdheight=0
 -- W: no "written" message on autosave (:update), u: no undo/redo change messages
 vim.opt.shortmess:append("Wu")
