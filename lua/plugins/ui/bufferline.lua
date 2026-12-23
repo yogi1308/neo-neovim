@@ -36,9 +36,10 @@ return {
 					and name ~= ""
 					and vim.fn.isdirectory(name) == 0
 					and not name:match("/%[[^/]+%]$")
+					and not name:match("/Grug FAR %-")
 					and ft ~= "neo-tree"
 					and not ft:match("^opencode")
-					and ft ~= "smear%-cursor"
+					and ft ~= "smear-cursor"
 			end,
 			indicator = { style = "underline" },
 			offsets = {
